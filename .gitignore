@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+secrets/*
+!secrets/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
+data

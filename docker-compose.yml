@@ -1,0 +1,28 @@
+name: accountbook
+services:
+  app:
+    build: .
+    image: accountbook:latest
+    container_name: accountbook
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/secrets/service-account.json
+      SETTINGS_FILE: /app/data/settings.json
+    volumes:
+      # 웹에서 저장한 시트 연동·열 정의 (data/settings.json). 폴더 소유자는 uid 1000이어야 한다.
+      - ./data:/app/data
+      - ./secrets/service-account.json:/run/secrets/service-account.json:ro
+    ports:
+      - "127.0.0.1:3420:3000"
+    networks: [proxy]
+    read_only: true
+    tmpfs: ["/tmp", "/app/.next/cache"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+networks:
+  # nginx proxy manager가 붙어 있는 네트워크. 프록시에서 http://accountbook:3000 으로 연결한다.
+  proxy:
+    name: docker_default
+    external: true
