@@ -13,7 +13,7 @@
 `https://book.example.com`은 실제로 쓸 주소로 바꿔 읽으세요.
 
 ### 0. 가계부 시트 만들기
-[가계부 템플릿](https://docs.google.com/spreadsheets/d/1GOuuav640RhLykQy_6ihrgNx06FQZAlSmUoK1Sz70bs)을 열고 **파일 → 사본 만들기**로 내 드라이브에 복사합니다. 정기지출 표의 금액은 예시이니 내 값으로 바꾸세요.
+[가계부 템플릿](https://docs.google.com/spreadsheets/d/1DgtUjE_kg22iO6uYPTkLDEMaO6DipZwRcKpgUVZrnOM)을 열고 **파일 → 사본 만들기**로 내 드라이브에 복사합니다. 정기지출 표의 금액은 예시이니 내 값으로 바꾸세요.
 
 ### 1. Google Cloud
 [Google Cloud Console](https://console.cloud.google.com/)에서 새 프로젝트를 만들고 **Google Sheets API**를 사용 설정합니다.
