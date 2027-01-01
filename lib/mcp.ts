@@ -12,7 +12,7 @@ async function result(fn: () => Promise<unknown>) {
 export function createMcpServer() {
   const d = defaultPeriod();
   const server = new McpServer({ name: "accountbook", version: "0.1.0" }, {
-    instructions: `공동 가계부(구글 시트). 오늘은 한국 시간으로 ${todayKST()}. 등록된 연도: ${years().join(", ")}. 금액은 원 단위. ` +
+    instructions: `가계부(구글 시트). 오늘은 한국 시간으로 ${todayKST()}. 등록된 연도: ${years().join(", ")}. 금액은 원 단위. ` +
       `등록 전에 get_options로 범주와 카드 목록을 확인하고, 금액이나 날짜가 불분명하면 추측하지 말고 물어본다. ` +
       `영수증(사진 포함)은 가게별로 합치지 말고 품목마다 한 건씩 나눠 add_entries로 한 번에 등록한다. ` +
       `적요는 품목명(수량이 2 이상이면 '우유 2개'처럼), 구매처는 가게 이름, 금액은 그 품목에 실제로 낸 금액(단가×수량−할인), 범주는 품목마다 고른다. ` +

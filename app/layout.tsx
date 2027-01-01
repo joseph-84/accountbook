@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "공동 가계부", robots: { index: false, follow: false },
+  title: "가계부", robots: { index: false, follow: false },
   manifest: "/manifest.webmanifest", icons: { icon: "/icon.svg" },
 };
 export const viewport: Viewport = {

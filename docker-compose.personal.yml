@@ -1,0 +1,28 @@
+# 같은 앱을 다른 계정·시트로 하나 더 띄우는 구성. README의 "가계부를 하나 더 띄우기" 참고
+name: accountbook-personal
+services:
+  personal:
+    # docker-compose.yml로 빌드한 이미지를 그대로 쓴다.
+    image: accountbook:latest
+    pull_policy: never
+    container_name: accountbook-personal
+    restart: unless-stopped
+    env_file: .env.personal
+    environment:
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/secrets/service-account.json
+      SETTINGS_FILE: /app/data/settings.json
+    volumes:
+      - ./data-personal:/app/data
+      - ./secrets/service-account.json:/run/secrets/service-account.json:ro
+    ports:
+      - "127.0.0.1:3421:3000"
+    networks: [proxy]
+    read_only: true
+    tmpfs: ["/tmp", "/app/.next/cache"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+networks:
+  proxy:
+    name: docker_default
+    external: true

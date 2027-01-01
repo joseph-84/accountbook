@@ -1,4 +1,4 @@
-# 공동 가계부
+# 가계부
 
 구글 시트 가계부를 웹(모바일 포함)과 MCP로 쓰는 앱입니다. DB는 없고 시트가 유일한 원본입니다.
 
@@ -61,6 +61,23 @@ Claude 설정 → 커넥터 → 맞춤 커넥터 추가 → `https://book.exampl
 2. 웹의 **설정 → 시트 연동**에 연도와 시트 주소를 넣습니다. 머리글로 열을 자동으로 찾고, 다르면 직접 고릅니다.
 
 한 연도에 시트 하나이고, 월마다 탭이 하나씩 있어야 합니다. 설정은 `data/settings.json`에 저장되므로 이 파일을 백업하세요. 한 번 저장한 뒤에는 `.env`의 `LEDGER_BOOKS`를 쓰지 않습니다.
+
+## 가계부를 하나 더 띄우기
+공동 가계부와 개인 가계부처럼 쓰는 사람과 시트가 다르면 같은 이미지를 설정만 바꿔 컨테이너로 하나 더 띄웁니다. 로그인, 허용 계정, 시트 연동이 서로 섞이지 않습니다.
+
+1. 설정 파일을 만듭니다.
+   ```bash
+   cp .env.example .env.personal && chmod 600 .env.personal && mkdir -p data-personal
+   ```
+2. `.env.personal`에 새 주소(`APP_URL`)와 허용 계정을 적습니다. `SESSION_SECRET`은 **새로 만들어야** 합니다. 구글 OAuth 클라이언트는 같은 것을 써도 되고, 승인된 리디렉션 URI에 `https://새주소/api/auth/callback`을 추가합니다.
+3. 실행합니다. 이미지는 `docker compose build`로 만든 것을 같이 씁니다. 앱을 새로 빌드했을 때도 이 명령을 다시 실행해야 반영됩니다.
+   ```bash
+   docker compose -f docker-compose.personal.yml up -d
+   ```
+4. nginx proxy manager에 새 주소를 추가합니다. Forward: `http` / `accountbook-personal` / `3000`
+5. 시트를 서비스 계정에 **편집자**로 공유하고, 새 주소의 **설정**에서 연동합니다. Claude 커넥터도 `https://새주소/mcp`로 하나 더 추가합니다.
+
+서비스 계정을 같이 쓰면, 한쪽 앱의 사용자가 다른 쪽 시트의 주소를 알 때 설정 화면에서 연동할 수 있습니다. 완전히 분리하려면 서비스 계정도 따로 만드세요.
 
 ## 접근 해제
 - 특정 계정: `ALLOWED_EMAILS`에서 지우고 `docker compose up -d`. 웹과 MCP가 모두 막힙니다.

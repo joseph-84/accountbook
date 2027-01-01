@@ -6,7 +6,7 @@ export default function Nav({ current, email, children }: { current: (typeof PAG
   return (
     <header>
       <div className="top">
-        <h1>공동 가계부</h1>{children}
+        <h1>가계부</h1>{children}
         <form method="post" action="/api/auth/logout"><button className="quiet" title={email}>로그아웃</button></form>
       </div>
       <nav className="pages" aria-label="화면">
